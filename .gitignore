@@ -1,0 +1,12 @@
+.venv/
+data/
+stockfish/
+__pycache__/
+
+# Logs and training state stay out. The trained brains go in.
+/run/*
+!/run/champion.pt
+!/run/latest.pt
+!/run/snapshots/
+/run/snapshots/*
+!/run/snapshots/*.pt

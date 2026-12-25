@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess brain</title>
+<link rel="icon" href="/piece/n">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Chess brain</h1>
+  <nav>
+    <button data-view="train" aria-pressed="true">Watch it learn</button>
+    <button data-view="play" aria-pressed="false">Play against it</button>
+  </nav>
+  <dl id="stats"></dl>
+  <div class="power">
+    <button id="pause">Pause</button>
+    <label>Laptop effort <select id="effort"><option value="100">Full</option><option value="70">70%</option><option value="40">40%</option></select></label>
+    <button id="restart">Restart</button>
+  </div>
+</header>
+<p id="alert" role="status" hidden></p>
+
+<main id="train">
+  <section class="ladder">
+    <h2>The ladder</h2>
+    <p>Score half the points in a match to climb.</p>
+    <ol id="ladder"></ol>
+  </section>
+
+  <section class="live">
+    <h2 id="liveTitle">Exam games</h2>
+    <p id="liveScore">The first exam starts as soon as the brain has seen a few positions.</p>
+    <div class="with-bar"><div class="bar" id="liveBar"><i></i></div><div class="board" id="liveBoard"></div></div>
+  </section>
+
+  <section class="brain">
+    <h2>Inside its head</h2>
+    <p>48 of its busiest neurons on this position. Bright means firing on that square. The side to move is at the bottom.</p>
+    <canvas class="tiles" id="liveTiles"></canvas>
+  </section>
+
+  <section class="coach">
+    <h2>Last lesson from Stockfish</h2>
+    <p id="lessonText">Its own blunders show up here, with the move it should have played.</p>
+    <div class="board" id="lessonBoard"></div>
+    <div id="grades"></div>
+  </section>
+
+  <section class="chart">
+    <h2>Rating</h2>
+    <p>From exam matches. Below 1320 it is our own rough scale.</p>
+    <canvas id="ratingChart"></canvas>
+  </section>
+  <section class="chart">
+    <h2>Picks the same move as Stockfish</h2>
+    <p>On positions kept hidden from training.</p>
+    <canvas id="matchChart"></canvas>
+  </section>
+</main>
+
+<main id="play" hidden>
+  <section class="table">
+    <div class="with-bar"><div class="bar" id="playBar"><i></i></div><div class="board" id="playBoard"></div></div>
+  </section>
+  <section class="side">
+    <p id="turn" role="status">Your move.</p>
+    <label>Opponent <select id="who"></select></label>
+    <label>How far it thinks <select id="tries">
+      <option value="0">Instinct only</option><option value="50">A little</option><option value="200" selected>Properly</option><option value="800">Hard</option><option value="2400">Very hard (slow)</option>
+    </select></label>
+    <label>You play <select id="colour"><option value="w">White</option><option value="b">Black</option></select></label>
+    <div class="row"><button id="newGame" class="main">New game</button><button id="undo">Take back</button></div>
+    <label class="check"><input type="checkbox" id="ideas"> Show what it was considering</label>
+    <ol id="moves"></ol>
+  </section>
+  <section class="brain">
+    <h2>Inside its head</h2>
+    <p>Its 48 busiest neurons right now.</p>
+    <canvas class="tiles" id="playTiles"></canvas>
+    <div id="ideaList"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

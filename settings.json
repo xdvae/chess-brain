@@ -1,0 +1,19 @@
+{
+  "hours": 24,
+  "positions_millions": 60,
+  "channels": 128,
+  "blocks": 10,
+  "batch": 1024,
+  "learning_rate": 0.001,
+  "exam_games": 40,
+  "exam_every_minutes": 10,
+  "duel_every_minutes": 60,
+  "thinking_moves": 64,
+  "stockfish_ms": 50,
+  "stockfish_workers": 2,
+  "coach_nodes": 60000,
+  "port": 8000,
+  "maker_workers": 3,
+  "maker_nodes": 10000,
+  "pause_on_battery": true
+}
