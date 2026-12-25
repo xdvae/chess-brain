@@ -129,3 +129,7 @@ To start over with a fresh brain, delete the `run` folder and keep `data`.
 Small simplification: it always promotes to a queen, and so do you when you play it here.
 
 Positions: Lichess open database (CC0). Engine: Stockfish (GPL-3.0). Piece drawings: Colin M.L. Burnett, via python-chess (GPL).
+
+## License
+
+[GPL-3.0](LICENSE)
